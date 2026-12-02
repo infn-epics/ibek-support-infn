@@ -47,6 +47,18 @@ entity_models:
         type: float
         description: Maximum current in Amperes
         default: 100.0
+      SP_MIN:
+        type: str
+        description: |-
+          Lowest settable CURRENT_SP in Amperes (DRVL/LOPR). Empty = -IMAX.
+          E.g. "0" for a unipolar positive supply. IMAX stays the full-scale rating.
+        default: ''
+      SP_MAX:
+        type: str
+        description: |-
+          Highest settable CURRENT_SP in Amperes (DRVH/HOPR). Empty = IMAX.
+          E.g. "0" for a unipolar negative supply. IMAX stays the full-scale rating.
+        default: ''
       VMAX:
         type: float
         description: Maximum voltage in Volts
@@ -127,6 +139,8 @@ entity_models:
         args:
           DEVICE: '{{P}}'
           IMAX: '{{IMAX}}'
+          SP_MIN: '{{SP_MIN if SP_MIN != "" else -IMAX}}'
+          SP_MAX: '{{SP_MAX if SP_MAX != "" else IMAX}}'
           SET_TOLERANCE: '{{SET_TOLERANCE}}'
           ZERO_TOLERANCE: '{{ZERO_TOLERANCE}}'
           SET_TIMEOUT_S: '{{SET_TIMEOUT_S}}'

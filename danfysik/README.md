@@ -46,6 +46,14 @@ UNIMAG (`unimag_enable`, default true) works on both models. On sys80it, as on s
 ramp end and a bare `TS` starts the ramp (`WA` is a syntax error there); every write holds the line 100 ms so
 a late error reply can't be read by the next request. The sys80it current readback (`AD 8`) is in 10 mA units.
 
+## UNIMAG settable range
+
+`CURRENT_SP` accepts `SP_MIN`..`SP_MAX` A (its `DRVL`/`DRVH`, also `LOPR`/`HOPR`). Both default to empty,
+which means `-IMAX`..`+IMAX`. `IMAX` stays the full-scale rating used for the DAC scaling; restrict only
+`SP_MIN`/`SP_MAX`, e.g. `SP_MIN: "0"` for a unipolar positive supply, `SP_MAX: "0"` for a unipolar
+negative one. An out-of-range write is clamped to the limit by the `ao` record. The `ibek-templates`
+`danfysik` template sets them from `ps.current.min`/`max` and `ps.polarity`.
+
 ## UNIMAG watchdog parameters
 
 The UNIMAG overlay of `ps` (when `unimag_enable` is true) exposes the tuning of its state and setpoint watchdogs. Each
