@@ -57,6 +57,8 @@ These parameters configure each individual power supply channel.
 | `NAME` | str | *required* | Must match the controller NAME for ASYN port |
 | `ADDR` | int | *required* | Slave ID |
 | `IMAX` | float | `280` | Max current for this slave (Amperes) |
+| `SP_MIN` | str | `''` | Lowest settable `CURRENT_SP` (A); empty = `-IMAX`, `"0"` for a unipolar positive supply |
+| `SP_MAX` | str | `''` | Highest settable `CURRENT_SP` (A); empty = `IMAX`, `"0"` for a unipolar negative supply. Out-of-range writes are clamped |
 | `VMAX` | float | `40` | Max voltage for this slave (Volts) |
 | `SET_TOLERANCE` | float | `1.0` | Tolerance for current setpoint verification (Amperes) |
 | `ZERO_TOLERANCE` | float | `1.0` | Tolerance for zero current check (Amperes) |

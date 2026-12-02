@@ -4,6 +4,14 @@ IBEK support module for the OCEM power supplies (`modbusps`, one channel, and `m
 of the `OCEMPowerSupply` IOC support.
 
 
+## UNIMAG settable range
+
+`CURRENT_SP` accepts `SP_MIN`..`SP_MAX` A (its `DRVL`/`DRVH`, also `LOPR`/`HOPR`); on `modbusps4chan`
+each way has its own `SP_MIN_A`..`SP_MAX_D`. All default to empty, which means `-IMAX`..`+IMAX`.
+`IMAX` stays the full-scale rating; restrict only the `SP_*` parameters, e.g. `SP_MAX: "0"` for a
+unipolar negative supply. Out-of-range writes are clamped by the `ao` record. The `ibek-templates`
+`ocem` template sets them from `ps.current.min`/`max` and `ps.polarity`.
+
 ## UNIMAG watchdog parameters
 
 The UNIMAG overlay of `modbusps` and `modbusps4chan` exposes the tuning of its state and setpoint watchdogs. Each
