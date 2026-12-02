@@ -62,6 +62,7 @@ These parameters configure each individual power supply channel.
 | `VMAX` | float | `40` | Max voltage for this slave (Volts) |
 | `SET_TOLERANCE` | float | `1.0` | Tolerance for current setpoint verification (Amperes) |
 | `ZERO_TOLERANCE` | float | `1.0` | Tolerance for zero current check (Amperes) |
+| `KICK_MARGIN` | float | `0.5` | Zero-band kick: a non-zero setpoint inside `ZERO_TOLERANCE` requested from idle first ramps to `ZERO_TOLERANCE + KICK_MARGIN`, then down to it. `0` disables the kick. Live PV `kick_margin` |
 | `SET_TIMEOUT_S` | float | `60.0` | Timeout, restarted on progress, after which a command is sent again (seconds) |
 | `RETRY` | int | `3` | Times a command not applied within `SET_TIMEOUT_S` is sent again. Live PV `RETRY` |
 | `INIT_TIMEOUT_S` | float | `60.0` | Timeout before retrying PRG initialization (seconds) |
@@ -116,6 +117,7 @@ debug_level: 0                 # Debug level (default: 0)
 ```yaml
 set_tolerance: 1.9             # Setpoint tolerance (default: 1.0)
 zero_tolerance: 1.8            # Zero tolerance (default: 1.0)
+kick_margin: 0.5               # Zero-band kick margin, 0 = no kick (default: 0.5)
 set_timeout_s: 60              # Setpoint timeout (default: 60)
 retry: 3                       # Command retries (default: 3)
 init_timeout_s: 60             # Init timeout (default: 60)
