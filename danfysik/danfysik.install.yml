@@ -4,7 +4,7 @@ module: danfysik_sys8x00
 organization: https://github.com/infn-epics/
 
 # Pinned to a commit so the image rebuilds (and is reproducible) when it moves.
-version: 8e5f2296df961c33252eb7d1f8dd5dd8678af76a
+version: 9b8f12140ed1e1eae95f0b9ff3c84dea6bdcfd75
 
 dbds:
   - asyn.dbd
