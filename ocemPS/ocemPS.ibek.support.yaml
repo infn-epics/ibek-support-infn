@@ -33,6 +33,18 @@ entity_models:
         description: |-
           Current MAX
         default: 100
+      SP_MIN:
+        type: str
+        description: |-
+          Lowest settable CURRENT_SP in Amperes (DRVL/LOPR). Empty = -IMAX.
+          E.g. "0" for a unipolar positive supply. IMAX stays the full-scale rating.
+        default: ''
+      SP_MAX:
+        type: str
+        description: |-
+          Highest settable CURRENT_SP in Amperes (DRVH/HOPR). Empty = IMAX.
+          E.g. "0" for a unipolar negative supply. IMAX stays the full-scale rating.
+        default: ''
 
       CORRECTION:
         type: float
@@ -97,6 +109,9 @@ entity_models:
         args:
           P:
           R:
+          IMAX:
+          SP_MIN: '{{SP_MIN if SP_MIN != "" else -IMAX}}'
+          SP_MAX: '{{SP_MAX if SP_MAX != "" else IMAX}}'
           SET_TOLERANCE: '{{SET_TOLERANCE}}'
           ZERO_TOLERANCE: '{{ZERO_TOLERANCE}}'
           SET_TIMEOUT_S: '{{SET_TIMEOUT_S}}'
@@ -133,6 +148,46 @@ entity_models:
           Current MAX
       type: int
       default: 30
+     SP_MIN_A:
+      type: str
+      description: |-
+          Lowest settable WAYA:CURRENT_SP (A). Empty = -IMAX.
+      default: ''
+     SP_MAX_A:
+      type: str
+      description: |-
+          Highest settable WAYA:CURRENT_SP (A). Empty = IMAX.
+      default: ''
+     SP_MIN_B:
+      type: str
+      description: |-
+          Lowest settable WAYB:CURRENT_SP (A). Empty = -IMAX.
+      default: ''
+     SP_MAX_B:
+      type: str
+      description: |-
+          Highest settable WAYB:CURRENT_SP (A). Empty = IMAX.
+      default: ''
+     SP_MIN_C:
+      type: str
+      description: |-
+          Lowest settable WAYC:CURRENT_SP (A). Empty = -IMAX.
+      default: ''
+     SP_MAX_C:
+      type: str
+      description: |-
+          Highest settable WAYC:CURRENT_SP (A). Empty = IMAX.
+      default: ''
+     SP_MIN_D:
+      type: str
+      description: |-
+          Lowest settable WAYD:CURRENT_SP (A). Empty = -IMAX.
+      default: ''
+     SP_MAX_D:
+      type: str
+      description: |-
+          Highest settable WAYD:CURRENT_SP (A). Empty = IMAX.
+      default: ''
      ZERO_TOLERANCE:
       type: float
       description: |-
@@ -210,6 +265,15 @@ entity_models:
       args:
         P:
         R:
+        IMAX:
+        SP_MIN_A: '{{SP_MIN_A if SP_MIN_A != "" else -IMAX}}'
+        SP_MAX_A: '{{SP_MAX_A if SP_MAX_A != "" else IMAX}}'
+        SP_MIN_B: '{{SP_MIN_B if SP_MIN_B != "" else -IMAX}}'
+        SP_MAX_B: '{{SP_MAX_B if SP_MAX_B != "" else IMAX}}'
+        SP_MIN_C: '{{SP_MIN_C if SP_MIN_C != "" else -IMAX}}'
+        SP_MAX_C: '{{SP_MAX_C if SP_MAX_C != "" else IMAX}}'
+        SP_MIN_D: '{{SP_MIN_D if SP_MIN_D != "" else -IMAX}}'
+        SP_MAX_D: '{{SP_MAX_D if SP_MAX_D != "" else IMAX}}'
         SET_TOLERANCE: '{{SET_TOLERANCE}}'
         ZERO_TOLERANCE: '{{ZERO_TOLERANCE}}'
         SET_TIMEOUT_S: '{{SET_TIMEOUT_S}}'
