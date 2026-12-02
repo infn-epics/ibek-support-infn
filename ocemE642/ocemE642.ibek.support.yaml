@@ -134,6 +134,14 @@ entity_models:
         type: float
         default: 1.8
 
+      KICK_MARGIN:
+        description: |-
+          Zero-band kick (Amperes): a non-zero setpoint inside ZERO_TOLERANCE requested from
+          idle first ramps to ZERO_TOLERANCE + KICK_MARGIN, then down to the setpoint.
+          0 disables the kick. Live PV kick_margin.
+        type: float
+        default: 0.5
+
       SET_TIMEOUT_S:
         description: |-
           Timeout in s (restarted on progress) after which the UNIMAG state machine sends a
@@ -203,6 +211,7 @@ entity_models:
           VMAX:
           SET_TOLERANCE:
           ZERO_TOLERANCE:
+          KICK_MARGIN:
           SET_TIMEOUT_S:
           RETRY:
           INIT_TIMEOUT_S:
