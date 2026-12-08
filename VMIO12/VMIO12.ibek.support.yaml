@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/3.1.2/ibek.support.schema.json
+
+module: VMIO12
+
+entity_models:
+  - name: FlagCarrier
+    description: |-
+      OR VMIO12 carrier with VMIO16/VMIO17 digital I/O modules, driving up to
+      six pneumatic flags
+    parameters:
+      PORT:
+        type: id
+        description: |-
+          Asyn port name
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix
+      address:
+        type: str
+        description: |-
+          A16 base address, e.g. 0x1e00
+      flag_mask:
+        type: int
+        description: |-
+          Bit n set if flag n (0..5) exists: only its ports are set up
+      polarity:
+        type: str
+        description: |-
+          Z8536 data path polarity of all the ports (0xff: inverting)
+        default: "0xff"
+      writable:
+        type: bool
+        description: |-
+          Allow motion and lamps. When false the switches are only read
+        default: false
+      pulse:
+        type: float
+        description: |-
+          Valve pulse [s]
+        default: 0.5
+      timeout:
+        type: float
+        description: |-
+          Time to reach the limit switch after the pulse [s]
+        default: 2.0
+    pre_init:
+      - value: |
+          vmio12FlagsConfigure("{{PORT}}", {{address}}, {{flag_mask}}, {{polarity}}, {{ 1 if writable else 0 }}, {{pulse}}, {{timeout}})
+    databases:
+      - file: $(VMIO12)/db/vmio12Card.template
+        args:
+          P:
+          R:
+          PORT:
+
+  - name: Flag
+    description: |-
+      Pneumatic flag with two limit switches and two lamps
+    parameters:
+      PORT:
+        type: object
+        description: |-
+          The FlagCarrier
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix
+      FLAG:
+        type: int
+        description: |-
+          Flag on the carrier, 0..5
+    databases:
+      - file: $(VMIO12)/db/vmio12Flag.template
+        args:
+          P:
+          R:
+          PORT: "{{PORT.PORT}}"
+          FLAG:

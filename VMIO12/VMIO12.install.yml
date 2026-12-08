@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../ibek-support/_scripts/support_install_variables.json
+
+# Pneumatic flags on OR VMIO12 carriers (DCS class FL1). VME targets only.
+module: VMIO12
+organization: https://github.com/infn-epics/
+version: R1-0
+
+dbds:
+  - vmio12.dbd
+
+libs:
+  - vmio12
