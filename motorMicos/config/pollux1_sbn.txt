@@ -10,6 +10,6 @@
 0.100000 % setncalswdist
 3200 % setumotmin
 150 % setumotgrad
-0 0 % setsw
-0 1 % setsw
-1 % setmotiondir
+1 0 % setsw
+1 1 % setsw
+0 % setmotiondir
