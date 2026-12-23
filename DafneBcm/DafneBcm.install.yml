@@ -3,7 +3,7 @@
 # LINAC beam charge monitors (DEVIL613), for the generic RTEMS-pc686 IOC
 module: DafneBcm
 git_repo: https://github.com/infn-epics/rtems-dafne-bcm
-version: R1-0
+version: R1-2
 
 dbds:
   - bcm.dbd
