@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../ibek-support/_scripts/support_install_variables.json
+
+# LINAC beam charge monitors (DEVIL613), for the generic RTEMS-pc686 IOC
+module: DafneBcm
+git_repo: https://github.com/infn-epics/rtems-dafne-bcm
+version: R1-0
+
+dbds:
+  - bcm.dbd
+
+libs:
+  - bcm
