@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/3.1.2/ibek.support.schema.json
+
+module: DafneTrj
+
+entity_models:
+  - name: Monitors
+    description: |-
+      Beam position monitors of dante056 (DEVIL662): two IP-HiADC, eight HP E1366A RF
+      multiplexers and the timing state word
+    parameters:
+      PORT:
+        type: id
+        description: |-
+          Asyn port name
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix of the system records
+        default: "TRE:"
+      mode:
+        type: enum
+        description: |-
+          The VME boards, or SIM: simulated boards
+        values:
+          VME:
+          SIM:
+        default: VME
+      tsw_address:
+        type: str
+        description: |-
+          A16 address of the timing state word
+        default: "0x0000"
+      adc_address:
+        type: str
+        description: |-
+          A16 address of the IP carrier with the HiADCs
+        default: "0x6000"
+      mux_address:
+        type: str
+        description: |-
+          A16 address of VXI logical address 0; the multiplexers are 114-137
+        default: "0xc000"
+      poll_ms:
+        type: int
+        description: |-
+          Poll period [ms], not below the 10 ms clock tick on RTEMS-pc686
+        default: 10
+    pre_init:
+      - value: |
+          TrjConfigure("{{PORT}}", "{{mode}}", {{tsw_address}}, {{adc_address}}, {{mux_address}}, {{poll_ms}})
+    databases:
+      - file: "$(DAFNETRJ)/db/trj.template"
+        args:
+          P:
+          R:
+          PORT:
+
+  - name: Trajectory
+    description: |-
+      Records of a trajectory
+    parameters:
+      PORT:
+        type: object
+        description: |-
+          Asyn port of the Monitors
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix, e.g. TRJEA001:
+      MODE:
+        type: int
+        description: |-
+          0 electrons (TRJEA001), 1 positrons (TRJEA002)
+    databases:
+      - file: "$(DAFNETRJ)/db/trjTrajectory.template"
+        args:
+          P:
+          R:
+          PORT:
+          MODE:
+
+  - name: Monitor
+    description: |-
+      Records of one monitor
+    parameters:
+      PORT:
+        type: object
+        description: |-
+          Asyn port of the Monitors
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix, e.g. TRETT001:
+      M:
+        type: int
+        description: |-
+          0-19 = TL001 TR001 TL002 TR002 TT001-TT007 TP001 TE001 TP002 TE002 TE003 TE004
+          TE101 TE005 TE006
+    databases:
+      - file: "$(DAFNETRJ)/db/trjMonitor.template"
+        args:
+          P:
+          R:
+          PORT:
+          M:

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../ibek-support/_scripts/support_install_variables.json
+
+# Beam position monitors of the transfer lines (DEVIL662), for the generic RTEMS-pc686 IOC
+module: DafneTrj
+git_repo: https://github.com/infn-epics/rtems-dafne-trj
+version: R1-0
+
+dbds:
+  - trj.dbd
+
+libs:
+  - trj
