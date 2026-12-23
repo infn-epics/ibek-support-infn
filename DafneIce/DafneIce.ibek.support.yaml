@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/3.1.2/ibek.support.schema.json
+
+module: DafneIce
+
+entity_models:
+  - name: Supplies
+    description: |-
+      Clearing electrode supplies of dante066: MPV930 digital I/O, three MPV904 DAC, HP E1326B
+      multimeter, two HP E1351A/E1352A multiplexers. Does what DEVIL684 did.
+    parameters:
+      PORT:
+        type: id
+        description: |-
+          Asyn port name
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix of the system records
+        default: "SYS:"
+      mode:
+        type: enum
+        description: |-
+          The VME boards, or SIM: simulated boards
+        values:
+          VME:
+          SIM:
+        default: VME
+      dio_address:
+        type: str
+        description: |-
+          A16 address of the MPV930 digital I/O
+        default: "0xf000"
+      dac1_address:
+        type: str
+        description: |-
+          A16 address of the first MPV904 DAC (ICEPL)
+        default: "0xf800"
+      dac2_address:
+        type: str
+        description: |-
+          A16 address of the second MPV904 DAC (ICEPS2)
+        default: "0xf900"
+      dac3_address:
+        type: str
+        description: |-
+          A16 address of the third MPV904 DAC (ICEPS1)
+        default: "0xfa00"
+      meter_address:
+        type: str
+        description: |-
+          A16 address of the E1326B multimeter, logical address 24
+        default: "0xc600"
+      mux1_address:
+        type: str
+        description: |-
+          A16 address of the first multiplexer, logical address 112
+        default: "0xdc00"
+      mux2_address:
+        type: str
+        description: |-
+          A16 address of the second multiplexer, logical address 113
+        default: "0xdc40"
+      control:
+        type: bool
+        description: |-
+          Accept commands. false: only read, no writes to the digital outputs and to the DACs
+        default: false
+      settle_ms:
+        type: int
+        description: |-
+          Settling time of a multiplexer channel [ms]
+        default: 10
+    pre_init:
+      - value: |
+          IceConfigure("{{PORT}}", "{{mode}}", {{dio_address}}, {{dac1_address}}, {{dac2_address}}, {{dac3_address}}, {{meter_address}}, {{mux1_address}}, {{mux2_address}}, {{1 if control else 0}}, {{settle_ms}})
+    databases:
+      - file: "$(DAFNEICE)/db/ice.template"
+        args:
+          P:
+          R:
+          PORT:
+
+  - name: Supply
+    description: |-
+      Records of one supply
+    parameters:
+      PORT:
+        type: object
+        description: |-
+          Asyn port of the Supplies
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix, e.g. ICEPL101:
+      S:
+        type: int
+        description: |-
+          0-11 = ICEPL101 102 103 201 202 203, ICEPS101 102 103 201 202 203
+    databases:
+      - file: "$(DAFNEICE)/db/iceSupply.template"
+        args:
+          P:
+          R:
+          PORT:
+          S:

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../ibek-support/_scripts/support_install_variables.json
+
+# Clearing electrode supplies (DEVIL684), for the generic RTEMS-pc686 IOC
+module: DafneIce
+git_repo: https://github.com/infn-epics/rtems-dafne-ice
+version: R1-0
+
+dbds:
+  - ice.dbd
+
+libs:
+  - ice
