@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/3.1.2/ibek.support.schema.json
+
+module: DafneKck
+
+entity_models:
+  - name: Kickers
+    description: |-
+      Accumulator kickers of dante070: MPV930 digital I/O, MPV904 DAC, VMIO22 ADC.
+      Does what DEVIL620 did.
+    parameters:
+      PORT:
+        type: id
+        description: |-
+          Asyn port name
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix of the system records
+        default: "SYS:"
+      mode:
+        type: enum
+        description: |-
+          The VME boards, or SIM: simulated boards
+        values:
+          VME:
+          SIM:
+        default: VME
+      dio_address:
+        type: str
+        description: |-
+          A16 address of the MPV930 digital I/O
+        default: "0xf000"
+      dac_address:
+        type: str
+        description: |-
+          A24 address of the MPV904 DAC
+        default: "0x730100"
+      adc_address:
+        type: str
+        description: |-
+          A16 address of the VMIO12 carrier with the VMIO22 ADC
+        default: "0x1e00"
+      adc_port:
+        type: int
+        description: |-
+          Carrier port of the ADC: 0 2 4 6
+        default: 0
+      control:
+        type: bool
+        description: |-
+          Accept commands. false: only read, no writes to the outputs and to the DAC
+        default: false
+      poll_ms:
+        type: int
+        description: |-
+          Poll period [ms]
+        default: 200
+      pulse_ms:
+        type: int
+        description: |-
+          Length of the command pulses [ms], not below the 10 ms clock tick
+        default: 10
+    pre_init:
+      - value: |
+          KckConfigure("{{PORT}}", "{{mode}}", {{dio_address}}, {{dac_address}}, {{adc_address}}, {{adc_port}}, {{1 if control else 0}}, {{poll_ms}}, {{pulse_ms}})
+    databases:
+      - file: "$(DAFNEKCK)/db/kck.template"
+        args:
+          P:
+          R:
+          PORT:
+
+  - name: Kicker
+    description: |-
+      Records of one kicker
+    parameters:
+      PORT:
+        type: object
+        description: |-
+          Asyn port of the Kickers
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix, e.g. KCKA1001:
+      K:
+        type: int
+        description: |-
+          0-3 = KCKA1001 KCKA2001 KCKA3001 KCKA4001
+      temperature_channel:
+        type: int
+        description: |-
+          ADC channel of the temperature, -1: the same as DEVIL620 (channel K)
+        default: -1
+      reservoir_channel:
+        type: int
+        description: |-
+          ADC channel of the reservoir voltage, -1: the same as DEVIL620 (channel K)
+        default: -1
+      voltage_channel:
+        type: int
+        description: |-
+          ADC channel of the high voltage, -1: the same as DEVIL620 (channel K)
+        default: -1
+    pre_init:
+      - value: |
+          KckAdcChannels("{{PORT}}", {{K}}, {{K if temperature_channel < 0 else temperature_channel}}, {{K if reservoir_channel < 0 else reservoir_channel}}, {{K if voltage_channel < 0 else voltage_channel}})
+    databases:
+      - file: "$(DAFNEKCK)/db/kckKicker.template"
+        args:
+          P:
+          R:
+          PORT:
+          K:
