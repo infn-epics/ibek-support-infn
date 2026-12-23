@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../ibek-support/_scripts/support_install_variables.json
+
+# LINAC SEM hodoscope (two CAEN V965, polled), for the generic RTEMS-pc686 IOC
+module: SemHodoscope
+git_repo: https://github.com/infn-epics/rtems-hodoscope
+version: R1-0
+
+dbds:
+  - semHodoscope.dbd
+
+libs:
+  - semHodoscope

@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://github.com/epics-containers/ibek/releases/download/3.1.2/ibek.support.schema.json
+
+module: SemHodoscope
+
+entity_models:
+  - name: Hodoscope
+    description: |-
+      LINAC SEM hodoscope: 24 channels on two CAEN V965 QDCs, polled. Charge
+      profiles, pedestal calibration and QDC set up as DEVIL660 did.
+    parameters:
+      PORT:
+        type: id
+        description: |-
+          Asyn port name
+      P:
+        type: str
+        description: |-
+          Record prefix
+      R:
+        type: str
+        description: |-
+          Record suffix
+        default: ""
+      mode:
+        type: enum
+        description: |-
+          VME address space of the QDCs, or SIM: simulated QDCs
+        values:
+          A32:
+          A24:
+          SIM:
+        default: A32
+      address0:
+        type: str
+        description: |-
+          VME address of QDC 0
+        default: "0x00010000"
+      address1:
+        type: str
+        description: |-
+          VME address of QDC 1
+        default: "0x00020000"
+      pedestal_file:
+        type: str
+        description: |-
+          Pedestals, read at start and written by the calibration (format of the
+          DEVIL660 calibdatafile.txt)
+        default: "/epics/calib/calibdatafile.txt"
+      poll_ms:
+        type: int
+        description: |-
+          Poll period [ms], not below the 10 ms clock tick on RTEMS-pc686
+        default: 10
+      map0:
+        type: str
+        description: |-
+          Hodoscope channel of the 16 inputs of QDC 0, -1 not connected
+        default: "22,1,20,3,18,5,16,7,14,9,12,11,10,13,8,15"
+      map1:
+        type: str
+        description: |-
+          Hodoscope channel of the 16 inputs of QDC 1
+        default: "6,17,4,19,2,21,0,23,-1,-1,-1,-1,-1,-1,-1,-1"
+      widths:
+        type: str
+        description: |-
+          Widths of the 24 channels
+        default: "2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2"
+    pre_init:
+      - value: |
+          SemHodoscopeConfigure("{{PORT}}", "{{mode}}", {{address0}}, {{address1}}, "{{pedestal_file}}", {{poll_ms}})
+          SemHodoscopeMap("{{PORT}}", 0, "{{map0}}")
+          SemHodoscopeMap("{{PORT}}", 1, "{{map1}}")
+          SemHodoscopeWidths("{{PORT}}", "{{widths}}")
+    databases:
+      - file: "$(SEMHODOSCOPE)/db/semHodoscope.template"
+        args:
+          P:
+          R:
+          PORT:
