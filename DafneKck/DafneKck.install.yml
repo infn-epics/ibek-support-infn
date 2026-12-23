@@ -3,7 +3,7 @@
 # Accumulator kickers (DEVIL620), for the generic RTEMS-pc686 IOC
 module: DafneKck
 git_repo: https://github.com/infn-epics/rtems-dafne-kck
-version: R1-0
+version: R1-1
 
 dbds:
   - kck.dbd
